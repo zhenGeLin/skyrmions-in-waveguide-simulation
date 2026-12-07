@@ -1,0 +1,32 @@
+clear;close all;clc;
+
+N=201;
+Axis1=45 /180*pi;
+Axis2=60 /180*pi;
+Axis3=90 /180*pi;
+Axis4=270 /180*pi;
+Retar1=pi/4;
+Retar2=pi/3;
+Retar3=pi/2;
+Retar4=3*pi/2;
+
+MM_4block_delta = zeros(N); % Create N x N matrix
+
+% Define values for four blocks
+block1 = 1; % top-left block
+block2 = 2; % top-right block
+block3 = 3; % bottom-left block
+block4 = 4; % bottom-right block
+
+% Define the size of each block
+block_size = N/2;
+
+% Assign values to each block
+MM_4block(1:block_size, 1:block_size) = block1;
+MM_4block(1:block_size, block_size+1:end) = block2;
+MM_4block(block_size+1:end, 1:block_size) = block3;
+MM_4block(block_size+1:end, block_size+1:end) = block4;
+
+% Display the matrix
+disp(A);
+
